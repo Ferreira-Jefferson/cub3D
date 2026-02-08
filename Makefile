@@ -91,7 +91,7 @@ $(EXEC): $(SRC_OBJS) $(MLX_LIB) | $(BIN_DIR)
 	done
 # Clear the animation and display OK.
 	@printf "\b\b $(CC_GREEN)OK!$(RESET)\n"
-	$(CC) $(SRC_OBJS) $(LDFLAGS) $(LDLIBS) -o $(EXEC)
+	@$(CC) $(SRC_OBJS) $(LDFLAGS) $(LDLIBS) -o $(EXEC)
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
@@ -105,8 +105,8 @@ $(LIBFT):
 
 $(MLX_LIB):
 	@mkdir -p $(MLX_BUILD)
-	@cd $(MLX_BUILD) && cmake ..
-	@+cmake --build $(MLX_BUILD)
+	@cd $(MLX_BUILD) && cmake .. >/dev/null
+	@+cmake --build $(MLX_BUILD) >/dev/null
 
 # Cleaning Rules
 clean:
@@ -126,7 +126,7 @@ re: fclean
 
 valgrind: $(EXEC)
 	@echo "$(CC_PURPLE)🧪 Running Valgrind with suppressions (output to valgrind_log.txt)...$(RESET)"
-	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --vgdb=no --suppressions=mlx.supp --log-file=valgrind_log.txt $(EXEC) maps/map_valid.cub
+	@valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --vgdb=no --suppressions=mlx.supp --log-file=valgrind_log.txt $(EXEC) maps/map_valid.cub
 
 # Include dependency files to track header changes
 -include $(DEPS)
