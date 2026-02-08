@@ -20,6 +20,7 @@ void	key_handler(mlx_key_data_t key, void *param)
 	if (key.key == MLX_KEY_ESCAPE && key.action == MLX_PRESS)
 	{
 		free_game_resources(game);
+		exit(0);
 		return ;
 	}
 	player_controls(key, game);
