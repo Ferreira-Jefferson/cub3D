@@ -6,7 +6,7 @@
 #    By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/06 05:55:59 by joaolive          #+#    #+#              #
-#    Updated: 2026/02/08 13:40:10 by joaolive         ###   ########.fr        #
+#    Updated: 2026/02/08 14:26:00 by joaolive         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -55,12 +55,12 @@ LDFLAGS = -L$(LIBFT_DIR) -L$(MLX_BUILD)
 LDLIBS = -lft -lmlx42 -lglfw -lpng16 -ldl -pthread -lm
 
 SRC_MAIN = main
-SRC_CORE = init_window game_loop terminate
+SRC_CORE = init_window game_loop
 SRC_RAYCAST = raycast calculate_batch render_batch render_bg
 SRC_INPUTS = key_handler player_controls hook_player
 SRC_PLAYER = render_player
 SRC_PARSING = parser parser_config_main parser_config_utils parser_line parser_utils parser_file_utils parser_validation_utils parser_map_utils map_structure_validators map_player_validators free_map
-SRC_UTILS = apply_wall_shading apply_depth_shading lerp load_assets
+SRC_UTILS = apply_wall_shading apply_depth_shading lerp load_assets free_game_resources
 
 # Source files
 SRC = \

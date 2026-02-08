@@ -6,7 +6,7 @@
 /*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 13:45:39 by joaolive          #+#    #+#             */
-/*   Updated: 2026/02/08 13:37:56 by joaolive         ###   ########.fr       */
+/*   Updated: 2026/02/08 14:27:22 by joaolive         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,11 +130,10 @@ typedef struct s_game
 
 int			init_window(t_game *game);
 void		game_loop(void *param);
-void		terminate(t_game *game);
 void		free_game_resources(t_game *game);
 
+void		render_player(t_game *game);
 void		render_bg(t_game *game);
-
 void		raycast(t_game *game);
 void		render_batch(t_game *game, int32_t start_x, int32_t i);
 void		calculate_batch(t_game *game, int32_t start_x);
@@ -143,14 +142,12 @@ void		key_handler(mlx_key_data_t key, void *param);
 void		player_controls(mlx_key_data_t key, t_game *game);
 void		hook_player(t_game *game);
 
-void		render_player(t_game *game);
-
 int			load_assets(t_game *game);
 uint32_t	apply_depth_shading(uint32_t rgba, float dist);
 uint32_t	apply_wall_shading(uint32_t rgba);
 uint32_t	lerp(uint32_t color, uint32_t fog_color, uint32_t t);
 
-int	parse_map_file(const char *filename, t_game *game);
+int			parse_map_file(const char *filename, t_game *game);
 void		free_map(t_map *map);
 
 void		init_mock_map(t_game *game);
