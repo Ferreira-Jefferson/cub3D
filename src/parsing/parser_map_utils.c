@@ -41,6 +41,17 @@ static int	allocate_and_fill_grid(char **lines, int start_line, t_map *map)
 	while (i < map->height)
 	{
 		map->grid[i] = ft_strdup(lines[start_line + i]);
+		if (!map->grid[i])
+		{
+			while (i > 0)
+			{
+				i--;
+				free(map->grid[i]);
+			}
+			free(map->grid);
+			map->grid = NULL;
+			return (-1);
+		}
 		if (map->grid[i])
 		{
 			len = ft_strlen(map->grid[i]);

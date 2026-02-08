@@ -40,6 +40,7 @@ static int	process_player_char(t_game *game, int i, int j,
 		game->player.pos.x = j + 0.5;
 		game->player.pos.y = i + 0.5;
 		set_player_direction(game, current_char);
+		game->map.grid[i][j] = '0';
 		return (1);
 	}
 	return (0);
