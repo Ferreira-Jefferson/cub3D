@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jtertuli <jtertuli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 13:45:39 by joaolive          #+#    #+#             */
-/*   Updated: 2026/02/08 18:41:40 by jtertuli         ###   ########.fr       */
+/*   Updated: 2026/02/08 19:29:07 by joaolive         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,6 +127,7 @@ typedef struct s_game
 	uint32_t	floor;
 	uint32_t	ceiling;
 	uint8_t		mouse_enable;
+	uint8_t		twerk;
 }	t_game;
 
 int			init_window(t_game *game);
@@ -142,6 +143,7 @@ void		calculate_batch(t_game *game, int32_t start_x);
 void		key_handler(mlx_key_data_t key, void *param);
 void		player_controls(mlx_key_data_t key, t_game *game);
 void		hook_player(t_game *game);
+void		rotate_player(t_player *player, double rot_speed);
 
 mlx_image_t	*load_image(mlx_t *mlx, char *path);
 int			load_texture(t_game *game, int idx, char *path);

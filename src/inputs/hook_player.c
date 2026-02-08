@@ -6,13 +6,13 @@
 /*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/23 19:25:21 by joaolive          #+#    #+#             */
-/*   Updated: 2026/02/08 16:07:57 by joaolive         ###   ########.fr       */
+/*   Updated: 2026/02/08 19:28:51 by joaolive         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static void	rotate_player(t_player *player, double rot_speed)
+void	rotate_player(t_player *player, double rot_speed)
 {
 	double	old_dir_x;
 	double	old_plane_x;
