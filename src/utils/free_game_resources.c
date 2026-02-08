@@ -1,5 +1,15 @@
 #include "cub3d.h"
 
+void	free_tex_paths(t_game *game)
+{
+	uint8_t	i;
+
+	i = -1;
+	while (++i < 4)
+		free(game->tex_paths[i]);
+	return ;
+}
+
 void	free_walls(t_game *game)
 {
 	uint8_t	i;
@@ -25,5 +35,6 @@ void	free_game_resources(t_game *game)
 	free_map(&game->map);
 	if (game->mlx)
 		mlx_terminate(game->mlx);
+	free_tex_paths(game);
 	return ;
 }
