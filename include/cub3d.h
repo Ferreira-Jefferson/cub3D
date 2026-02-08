@@ -6,7 +6,7 @@
 /*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 13:45:39 by joaolive          #+#    #+#             */
-/*   Updated: 2026/02/03 08:37:25 by joaolive         ###   ########.fr       */
+/*   Updated: 2026/02/08 13:37:56 by joaolive         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,7 +117,6 @@ typedef struct s_game
 {
 	mlx_t		*mlx;
 	mlx_image_t	*img;
-	t_htab		*assets;
 	t_map		map;
 	t_player	player;
 	t_batch		batch;
@@ -146,9 +145,6 @@ void		hook_player(t_game *game);
 
 void		render_player(t_game *game);
 
-uint8_t		load_textures(t_game *game, char *key, char *path, uint32_t count);
-uint8_t		load_images(t_game *game, char *key, char *path, uint32_t count);
-mlx_image_t	*load_image(mlx_t *mlx, char *path);
 int			load_assets(t_game *game);
 uint32_t	apply_depth_shading(uint32_t rgba, float dist);
 uint32_t	apply_wall_shading(uint32_t rgba);
