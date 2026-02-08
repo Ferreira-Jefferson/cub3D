@@ -6,15 +6,16 @@
 /*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 14:27:59 by joaolive          #+#    #+#             */
-/*   Updated: 2026/02/05 08:53:34 by joaolive         ###   ########.fr       */
+/*   Updated: 2026/02/08 16:06:26 by joaolive         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-int main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
 	t_game	game;
+
 	if (argc != 2)
 	{
 		ft_putstr_fd("Error\nUsage: ./cub3d <map.cub>\n", 2);

@@ -6,7 +6,7 @@
 /*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 12:29:16 by joaolive          #+#    #+#             */
-/*   Updated: 2026/02/08 12:40:30 by joaolive         ###   ########.fr       */
+/*   Updated: 2026/02/08 16:15:53 by joaolive         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,10 +28,12 @@ static void	setup_ray(t_game *game, int32_t x)
 	game->ray.delta_dist.x = fabs(1 / game->ray.dir.x);
 	game->ray.delta_dist.y = fabs(1 / game->ray.dir.y);
 	game->ray.step.x = 1 - ((game->ray.dir.x < 0) << 1);
-	game->ray.side_dist.x = (game->ray.step.x * (game->ray.map.x - game->player.pos.x)
+	game->ray.side_dist.x = (game->ray.step.x
+			* (game->ray.map.x - game->player.pos.x)
 			+ (game->ray.step.x > 0)) * game->ray.delta_dist.x;
 	game->ray.step.y = 1 - ((game->ray.dir.y < 0) << 1);
-	game->ray.side_dist.y = (game->ray.step.y * (game->ray.map.y - game->player.pos.y)
+	game->ray.side_dist.y = (game->ray.step.y
+			* (game->ray.map.y - game->player.pos.y)
 			+ (game->ray.step.y > 0)) * game->ray.delta_dist.y;
 }
 
@@ -60,7 +62,7 @@ static void	calc_wall_geometry(t_game *game, int32_t i)
 	int		line_h;
 	int32_t	raw_y;
 
-	game->batch.is_shaded[i] = game->ray.side == 0 && game->ray.dir.x > 0;
+	game->batch.is_shaded[i] = (game->ray.side == 0 && game->ray.dir.x > 0);
 	dists[0] = game->ray.side_dist.x - game->ray.delta_dist.x;
 	dists[1] = game->ray.side_dist.y - game->ray.delta_dist.y;
 	screen_h = game->mlx->height;

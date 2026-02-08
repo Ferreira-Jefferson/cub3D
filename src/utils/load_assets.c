@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/02/06 12:00:00 by joaolive          #+#    #+#             */
-/*   Updated: 2026/02/08 13:41:42 by joaolive         ###   ########.fr       */
+/*   Created: 2026/02/08 16:13:07 by joaolive          #+#    #+#             */
+/*   Updated: 2026/02/08 16:13:08 by joaolive         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,8 +52,8 @@ int	load_assets(t_game *game)
 {
 	if (load_texture(game, TEX_NORTH, "./assets/textures/north.png")
 		|| load_texture(game, TEX_SOUTH, "./assets/textures/south.png")
-		|| load_texture(game, TEX_WEST,  "./assets/textures/west.png")
-		|| load_texture(game, TEX_EAST,  "./assets/textures/east.png"))
+		|| load_texture(game, TEX_WEST, "./assets/textures/west.png")
+		|| load_texture(game, TEX_EAST, "./assets/textures/east.png"))
 	{
 		free_game_resources(game);
 		return (1);

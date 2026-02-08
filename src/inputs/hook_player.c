@@ -6,7 +6,7 @@
 /*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/23 19:25:21 by joaolive          #+#    #+#             */
-/*   Updated: 2026/02/08 15:48:58 by joaolive         ###   ########.fr       */
+/*   Updated: 2026/02/08 16:07:57 by joaolive         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,15 +18,19 @@ static void	rotate_player(t_player *player, double rot_speed)
 	double	old_plane_x;
 
 	old_dir_x = player->dir.x;
-	player->dir.x = player->dir.x * cos(rot_speed) - player->dir.y * sin(rot_speed);
-	player->dir.y = old_dir_x * sin(rot_speed) + player->dir.y * cos(rot_speed);
-
+	player->dir.x = player->dir.x * cos(rot_speed)
+		- player->dir.y * sin(rot_speed);
+	player->dir.y = old_dir_x * sin(rot_speed)
+		+ player->dir.y * cos(rot_speed);
 	old_plane_x = player->plane.x;
-	player->plane.x = player->plane.x * cos(rot_speed) - player->plane.y * sin(rot_speed);
-	player->plane.y = old_plane_x * sin(rot_speed) + player->plane.y * cos(rot_speed);
+	player->plane.x = player->plane.x * cos(rot_speed)
+		- player->plane.y * sin(rot_speed);
+	player->plane.y = old_plane_x * sin(rot_speed)
+		+ player->plane.y * cos(rot_speed);
 }
 
-static void	move_player(t_player *player, t_map *map, double move_x, double move_y)
+static void	move_player(t_player *player, t_map *map,
+	double move_x, double move_y)
 {
 	t_ivec	map_grid;
 	t_ivec	new_pos;
@@ -49,13 +53,14 @@ static void	mouse_rotate(t_game *game)
 
 	if (!game->mouse_enable)
 		return ;
-
 	mlx_get_mouse_pos(game->mlx, &mouse.x, &mouse.y);
 	delta_x = mouse.x - (game->mlx->width >> 1);
 	if (delta_x != 0)
 	{
-		rotate_player(&game->player, delta_x * mouse_sensi * game->mlx->delta_time);
-		mlx_set_mouse_pos(game->mlx, game->mlx->width >> 1, game->mlx->height >> 1);
+		rotate_player(&game->player, delta_x * mouse_sensi
+			* game->mlx->delta_time);
+		mlx_set_mouse_pos(game->mlx,
+			game->mlx->width >> 1, game->mlx->height >> 1);
 	}
 }
 
