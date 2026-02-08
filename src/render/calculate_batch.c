@@ -6,15 +6,11 @@
 /*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 12:29:16 by joaolive          #+#    #+#             */
-/*   Updated: 2026/02/08 16:15:53 by joaolive         ###   ########.fr       */
+/*   Updated: 2026/02/08 16:53:28 by joaolive         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-
-int			get_tex_id(t_ray *ray);
-int			need_flip(t_ray *ray);
-double		get_wall_x(t_game *game, t_ray *ray);
 
 static void	setup_ray(t_game *game, int32_t x)
 {
