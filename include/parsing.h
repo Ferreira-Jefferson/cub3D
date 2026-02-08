@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parsing.h                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jtertuli <jtertuli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/02/08 16:06:06 by jtertuli          #+#    #+#             */
+/*   Updated: 2026/02/08 16:43:44 by jtertuli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PARSING_H
 # define PARSING_H
 
@@ -27,6 +39,9 @@ typedef struct s_config_parsing_state
 	t_line_type		current_block_type;
 }	t_config_parsing_state;
 
+int	handle_empty_config_line(char *trimmed,
+		t_config_parsing_state *parse_state);
+		
 int			parse_map_file(const char *filename, t_game *game);
 int			process_configurations(char **lines, int map_start_line, t_game *game);
 t_line_type	get_line_type(const char *line);
@@ -37,7 +52,6 @@ void		update_parsing_state(t_config_parsing_state *parse_state);
 char		*trim_whitespace(char *str);
 char		**read_file_to_array(const char *filename);
 void		free_file_array(char **arr);
-int			count_lines(char **arr);
 int			is_empty_line(const char *line);
 uint32_t	parse_rgb_to_hex(const char *rgb_str);
 int			validate_texture_path(const char *path);

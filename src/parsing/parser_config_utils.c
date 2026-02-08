@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parser_config_utils.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jtertuli <jtertuli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/02/08 16:06:29 by jtertuli          #+#    #+#             */
+/*   Updated: 2026/02/08 16:44:14 by jtertuli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "parsing.h"
 #include <stdio.h>
 
@@ -43,4 +55,14 @@ t_line_type	get_line_type(const char *line)
 		i++;
 	}
 	return (TYPE_MAP);
+}
+
+int	handle_empty_config_line(char *trimmed,
+		t_config_parsing_state *parse_state)
+{
+	if (*trimmed)
+		return (1);
+	if (parse_state->state == STATE_EXPECT_SEPARATOR)
+		parse_state->state = STATE_EXPECT_BLOCK;
+	return (0);
 }

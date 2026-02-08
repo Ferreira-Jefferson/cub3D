@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+         #
+#    By: jtertuli <jtertuli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/06 05:55:59 by joaolive          #+#    #+#              #
-#    Updated: 2026/02/08 15:04:26 by joaolive         ###   ########.fr        #
+#    Updated: 2026/02/08 16:25:27 by jtertuli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 

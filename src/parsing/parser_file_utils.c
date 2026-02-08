@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parser_file_utils.c                                :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jtertuli <jtertuli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/02/08 16:30:42 by jtertuli          #+#    #+#             */
+/*   Updated: 2026/02/08 16:32:36 by jtertuli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "parsing.h"
 #include <fcntl.h>
 #include <unistd.h>
@@ -24,7 +36,7 @@ char	*trim_whitespace(char *str)
 static int	read_lines(int fd, char **result)
 {
 	char	*line;
-	int	count;
+	int		count;
 
 	count = 0;
 	line = ft_get_next_line(fd);
@@ -42,7 +54,7 @@ static int	read_lines(int fd, char **result)
 static int	read_lines_into_array(int fd, char ***result_ptr)
 {
 	char	**result;
-	int	count;
+	int		count;
 
 	result = ft_calloc(1000, sizeof(char *));
 	if (!result)
@@ -88,16 +100,4 @@ void	free_file_array(char **arr)
 		i++;
 	}
 	free(arr);
-}
-
-int	count_lines(char **arr)
-{
-	int	count;
-
-	if (!arr)
-		return (0);
-	count = 0;
-	while (arr[count])
-		count++;
-	return (count);
 }

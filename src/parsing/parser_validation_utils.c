@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parser_validation_utils.c                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jtertuli <jtertuli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/02/08 16:06:47 by jtertuli          #+#    #+#             */
+/*   Updated: 2026/02/08 16:30:30 by jtertuli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "parsing.h"
 #include <fcntl.h>
 #include <unistd.h>
@@ -17,10 +29,10 @@ int	is_empty_line(const char *line)
 
 uint32_t	parse_rgb_to_hex(const char *rgb_str)
 {
-	char	**tmp;
-	int		r;
-	int		g;
-	int		b;
+	char		**tmp;
+	int			r;
+	int			g;
+	int			b;
 	uint32_t	result;
 
 	if (!rgb_str)

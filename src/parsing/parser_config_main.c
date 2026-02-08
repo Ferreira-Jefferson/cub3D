@@ -1,25 +1,17 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parser_config_main.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jtertuli <jtertuli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/02/08 16:30:46 by jtertuli          #+#    #+#             */
+/*   Updated: 2026/02/08 16:43:13 by jtertuli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "parsing.h"
 #include <stdio.h>
-
-static int	handle_empty_config_line(char *trimmed,
-		t_config_parsing_state *parse_state)
-{
-	if (*trimmed)
-		return (1);
-	if (parse_state->state == STATE_EXPECT_SEPARATOR)
-		parse_state->state = STATE_EXPECT_BLOCK;
-	return (0);
-}
-
-static int	check_config_state(t_config_parsing_state *parse_state)
-{
-	if (parse_state->state == STATE_DONE)
-	{
-		ft_putstr_fd("Error\nExtra content in config section.\n", 2);
-		return (-1);
-	}
-	return (0);
-}
 
 static int	check_line_type_state(t_config_parsing_state *parse_state,
 		t_line_type line_type)
@@ -51,8 +43,11 @@ static int	check_config_line_errors(char *trimmed, t_game *game,
 	status = handle_empty_config_line(trimmed, parse_state);
 	if (status == 0)
 		return (0);
-	if (check_config_state(parse_state) != 0)
+	if (parse_state->state == STATE_DONE)
+	{
+		ft_putstr_fd("Error\nExtra content in config section.\n", 2);
 		return (-1);
+	}
 	*line_type_out = get_line_type(trimmed);
 	if (check_line_type_state(parse_state, *line_type_out) != 0)
 		return (-1);
@@ -77,14 +72,6 @@ static int	process_config_line_logic(char *trimmed, t_game *game,
 		parse_state->color_count++;
 	update_parsing_state(parse_state);
 	return (0);
-}
-
-static void	init_parse_state(t_config_parsing_state *parse_state)
-{
-	parse_state->tex_count = 0;
-	parse_state->color_count = 0;
-	parse_state->state = STATE_EXPECT_BLOCK;
-	parse_state->current_block_type = TYPE_EMPTY;
 }
 
 static int	process_config_lines(char **lines, int map_start_line, t_game *game,
@@ -114,9 +101,12 @@ static int	process_config_lines(char **lines, int map_start_line, t_game *game,
 int	process_configurations(char **lines, int map_start_line, t_game *game)
 {
 	t_config_parsing_state	parse_state;
-	int				status;
+	int						status;
 
-	init_parse_state(&parse_state);
+	parse_state.tex_count = 0;
+	parse_state.color_count = 0;
+	parse_state.state = STATE_EXPECT_BLOCK;
+	parse_state.current_block_type = TYPE_EMPTY;
 	status = process_config_lines(lines, map_start_line, game, &parse_state);
 	if (status == 0 && (parse_state.tex_count != 4
 			|| parse_state.color_count != 2))
