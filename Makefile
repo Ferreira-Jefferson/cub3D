@@ -6,7 +6,7 @@
 #    By: jtertuli <jtertuli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/06 05:55:59 by joaolive          #+#    #+#              #
-#    Updated: 2026/02/08 16:50:12 by jtertuli         ###   ########.fr        #
+#    Updated: 2026/02/08 17:10:32 by jtertuli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -125,8 +125,6 @@ re: fclean
 valgrind: $(EXEC)
 	@echo "$(CC_PURPLE)🧪 Running Valgrind with suppressions (output to valgrind_log.txt)...$(RESET)"
 	@valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --vgdb=no --suppressions=mlx.supp --log-file=valgrind_log.txt $(EXEC) maps/map_valid.cub
-
-
 
 # Include dependency files to track header changes
 -include $(DEPS)

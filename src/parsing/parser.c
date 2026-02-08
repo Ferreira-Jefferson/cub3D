@@ -6,7 +6,7 @@
 /*   By: jtertuli <jtertuli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 16:30:38 by jtertuli          #+#    #+#             */
-/*   Updated: 2026/02/08 16:31:15 by jtertuli         ###   ########.fr       */
+/*   Updated: 2026/02/08 19:03:45 by jtertuli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,6 @@ int	parse_map_file(const char *filename, t_game *game)
 	int		map_start;
 	int		status;
 
-	ft_bzero(game, sizeof(t_game));
 	lines = read_file_to_array(filename);
 	status = initial_file_read_check(lines);
 	if (status != 0)
@@ -107,6 +106,9 @@ int	parse_map_file(const char *filename, t_game *game)
 	status = validate_map_and_player(lines, game);
 	if (status != 0)
 		return (status);
+	game->player.img = load_image(game->mlx, "./assets/player/p_0.png");
+	if (!game->player.img)
+		return (1);
 	free_file_array(lines);
 	return (0);
 }

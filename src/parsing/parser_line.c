@@ -6,7 +6,7 @@
 /*   By: jtertuli <jtertuli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 16:06:38 by jtertuli          #+#    #+#             */
-/*   Updated: 2026/02/08 16:26:53 by jtertuli         ###   ########.fr       */
+/*   Updated: 2026/02/08 19:05:13 by jtertuli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,9 +55,7 @@ static int	process_texture_line(char **parts, t_game *game)
 		ft_putstr_fd("Error\nDuplicate or invalid texture id.\n", 2);
 		return (-1);
 	}
-	game->tex_paths[idx] = ft_strdup(parts[1]);
-	if (!game->tex_paths[idx])
-		return (-1);
+	load_texture(game, idx, parts[1]);
 	return (0);
 }
 

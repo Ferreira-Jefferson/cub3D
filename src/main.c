@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: jtertuli <jtertuli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 14:27:59 by joaolive          #+#    #+#             */
-/*   Updated: 2026/02/08 16:06:26 by joaolive         ###   ########.fr       */
+/*   Updated: 2026/02/08 19:01:57 by jtertuli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,7 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	ft_bzero(&game, sizeof(t_game));
-	if (parse_map_file(argv[1], &game) || init_window(&game)
-		|| load_assets(&game))
+	if (init_window(&game) || parse_map_file(argv[1], &game))
 	{
 		free_game_resources(&game);
 		return (1);

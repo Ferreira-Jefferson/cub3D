@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   load_assets.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: jtertuli <jtertuli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 16:13:07 by joaolive          #+#    #+#             */
-/*   Updated: 2026/02/08 16:13:08 by joaolive         ###   ########.fr       */
+/*   Updated: 2026/02/08 19:03:31 by jtertuli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static mlx_image_t	*load_image(mlx_t *mlx, char *path)
+mlx_image_t	*load_image(mlx_t *mlx, char *path)
 {
 	mlx_texture_t	*texture;
 	mlx_image_t		*image;
@@ -32,7 +32,7 @@ static mlx_image_t	*load_image(mlx_t *mlx, char *path)
 	return (image);
 }
 
-static int	load_texture(t_game *game, int idx, char *path)
+int	load_texture(t_game *game, int idx, char *path)
 {
 	mlx_texture_t	*tex;
 
@@ -45,24 +45,5 @@ static int	load_texture(t_game *game, int idx, char *path)
 	game->walls[idx].tex = tex;
 	game->walls[idx].width_mask = tex->width - 1;
 	game->walls[idx].height_mask = tex->height - 1;
-	return (0);
-}
-
-int	load_assets(t_game *game)
-{
-	if (load_texture(game, TEX_NORTH, "./assets/textures/north.png")
-		|| load_texture(game, TEX_SOUTH, "./assets/textures/south.png")
-		|| load_texture(game, TEX_WEST, "./assets/textures/west.png")
-		|| load_texture(game, TEX_EAST, "./assets/textures/east.png"))
-	{
-		free_game_resources(game);
-		return (1);
-	}
-	game->player.img = load_image(game->mlx, "./assets/player/p_0.png");
-	if (!game->player.img)
-	{
-		free_game_resources(game);
-		return (1);
-	}
 	return (0);
 }

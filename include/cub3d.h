@@ -6,7 +6,7 @@
 /*   By: jtertuli <jtertuli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 13:45:39 by joaolive          #+#    #+#             */
-/*   Updated: 2026/02/08 16:48:19 by jtertuli         ###   ########.fr       */
+/*   Updated: 2026/02/08 18:41:40 by jtertuli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -143,7 +143,8 @@ void		key_handler(mlx_key_data_t key, void *param);
 void		player_controls(mlx_key_data_t key, t_game *game);
 void		hook_player(t_game *game);
 
-int			load_assets(t_game *game);
+mlx_image_t	*load_image(mlx_t *mlx, char *path);
+int			load_texture(t_game *game, int idx, char *path);
 uint32_t	apply_wall_shading(uint32_t rgba);
 
 int			parse_map_file(const char *filename, t_game *game);
