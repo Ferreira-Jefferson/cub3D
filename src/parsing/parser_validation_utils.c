@@ -37,7 +37,7 @@ uint32_t	parse_rgb_to_hex(const char *rgb_str)
 	free_file_array(tmp);
 	if (validate_rgb_values(r, g, b) != 0)
 		return (0xFFFFFFFF);
-	result = (r << 24) | (g << 16) | (b << 8) | 0xFF;
+	result = (r) | (g << 8) | (b << 16) | (0xFF << 24);
 	return (result);
 }
 
