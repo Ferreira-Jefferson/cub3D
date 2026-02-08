@@ -6,7 +6,7 @@
 /*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/23 19:25:21 by joaolive          #+#    #+#             */
-/*   Updated: 2026/01/31 09:33:02 by joaolive         ###   ########.fr       */
+/*   Updated: 2026/02/08 15:24:31 by joaolive         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,20 @@ static void	move_player(t_player *player, t_map *map, double move_x, double move
 		player->pos.y += move_y;
 }
 
+static void	mouse_rotate(t_game *game)
+{
+	t_ivec			mouse;
+	int32_t			delta_x;
+	const double	mouse_sensi = 0.05;
+	mlx_get_mouse_pos(game->mlx, &mouse.x, &mouse.y);
+	delta_x = mouse.x - (game->mlx->width >> 1);
+	if (delta_x != 0)
+	{
+		rotate_player(&game->player, delta_x * mouse_sensi * game->mlx->delta_time);
+		mlx_set_mouse_pos(game->mlx, game->mlx->width >> 1, game->mlx->height >> 1);
+	}
+}
+
 void	hook_player(t_game *game)
 {
 	double	speed;
@@ -61,4 +75,5 @@ void	hook_player(t_game *game)
 		- (!!(game->player.mov_flags & FLAG_ROT_L));
 	if (rot)
 		rotate_player(&game->player, rot * game->mlx->delta_time * 3.0);
+	mouse_rotate(game);
 }

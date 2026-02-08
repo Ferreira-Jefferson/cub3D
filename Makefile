@@ -6,7 +6,7 @@
 #    By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/06 05:55:59 by joaolive          #+#    #+#              #
-#    Updated: 2026/02/08 14:26:00 by joaolive         ###   ########.fr        #
+#    Updated: 2026/02/08 15:04:26 by joaolive         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -56,9 +56,8 @@ LDLIBS = -lft -lmlx42 -lglfw -lpng16 -ldl -pthread -lm
 
 SRC_MAIN = main
 SRC_CORE = init_window game_loop
-SRC_RAYCAST = raycast calculate_batch render_batch render_bg
+SRC_RENDER = raycast calculate_batch render_batch render_bg render_player
 SRC_INPUTS = key_handler player_controls hook_player
-SRC_PLAYER = render_player
 SRC_PARSING = parser parser_config_main parser_config_utils parser_line parser_utils parser_file_utils parser_validation_utils parser_map_utils map_structure_validators map_player_validators free_map
 SRC_UTILS = apply_wall_shading apply_depth_shading lerp load_assets free_game_resources
 
@@ -66,9 +65,8 @@ SRC_UTILS = apply_wall_shading apply_depth_shading lerp load_assets free_game_re
 SRC = \
 	$(addprefix $(SRC_DIR)/, $(addsuffix .c, $(SRC_MAIN))) \
 	$(addprefix $(SRC_DIR)/core/, $(addsuffix .c, $(SRC_CORE))) \
-	$(addprefix $(SRC_DIR)/raycast/, $(addsuffix .c, $(SRC_RAYCAST))) \
+	$(addprefix $(SRC_DIR)/render/, $(addsuffix .c, $(SRC_RENDER))) \
 	$(addprefix $(SRC_DIR)/inputs/, $(addsuffix .c, $(SRC_INPUTS))) \
-	$(addprefix $(SRC_DIR)/player/, $(addsuffix .c, $(SRC_PLAYER))) \
 	$(addprefix $(SRC_DIR)/utils/, $(addsuffix .c, $(SRC_UTILS))) \
 	$(addprefix $(SRC_DIR)/parsing/, $(addsuffix .c, $(SRC_PARSING)))
 
