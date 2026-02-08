@@ -1,8 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parser.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jtertuli <jtertuli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/02/08 16:30:38 by jtertuli          #+#    #+#             */
+/*   Updated: 2026/02/08 16:31:15 by jtertuli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "parsing.h"
 #include <stdio.h>
 
 static int	check_lines_and_config_sep(char **lines, int map_start);
-static int	check_process_and_extract_map(char **lines, int map_start,
+static int	check_process_and_extract_map(char **lines, int map_start, \
 			t_game *game);
 static int	validate_map_and_player(char **lines, t_game *game);
 static int	initial_file_read_check(char **lines);
@@ -27,7 +39,8 @@ static int	check_lines_and_config_sep(char **lines, int map_start)
 	if (map_start > 0 && !is_empty_line(lines[map_start - 1]))
 	{
 		free_file_array(lines);
-		ft_putstr_fd("Error\nConfig must be separated from map by an empty line.\n", 2);
+		ft_putstr_fd("Error\n \
+Config must be separated from map by an empty line.\n", 2);
 		return (-1);
 	}
 	return (0);
