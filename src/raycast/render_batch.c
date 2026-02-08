@@ -6,7 +6,7 @@
 /*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 12:24:13 by joaolive          #+#    #+#             */
-/*   Updated: 2026/02/08 13:44:11 by joaolive         ###   ########.fr       */
+/*   Updated: 2026/02/08 14:54:22 by joaolive         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static void	render_column(t_game *game, uint32_t *pixels, int32_t x, int32_t i)
 
 	y = game->batch.draw_start[i];
 	wall = &game->walls[game->batch.tex_id[i]];
-	while (y < game->batch.draw_end[i])
+	while (y <= game->batch.draw_end[i])
 	{
 		tex_y = (int)game->batch.tex_pos[i] & (wall->tex->height - 1);
 		game->batch.tex_pos[i] += game->batch.step[i];
