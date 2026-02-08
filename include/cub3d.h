@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: jtertuli <jtertuli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 13:45:39 by joaolive          #+#    #+#             */
-/*   Updated: 2026/02/08 15:44:11 by joaolive         ###   ########.fr       */
+/*   Updated: 2026/02/08 16:48:19 by jtertuli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -144,9 +144,7 @@ void		player_controls(mlx_key_data_t key, t_game *game);
 void		hook_player(t_game *game);
 
 int			load_assets(t_game *game);
-uint32_t	apply_depth_shading(uint32_t rgba, float dist);
 uint32_t	apply_wall_shading(uint32_t rgba);
-uint32_t	lerp(uint32_t color, uint32_t fog_color, uint32_t t);
 
 int			parse_map_file(const char *filename, t_game *game);
 void		free_map(t_map *map);

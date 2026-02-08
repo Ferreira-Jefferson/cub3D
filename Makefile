@@ -6,7 +6,7 @@
 #    By: jtertuli <jtertuli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/06 05:55:59 by joaolive          #+#    #+#              #
-#    Updated: 2026/02/08 16:25:27 by jtertuli         ###   ########.fr        #
+#    Updated: 2026/02/08 16:50:12 by jtertuli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -59,7 +59,7 @@ SRC_CORE = init_window game_loop
 SRC_RENDER = raycast calculate_batch render_batch render_bg render_player
 SRC_INPUTS = key_handler player_controls hook_player
 SRC_PARSING = parser parser_config_main parser_config_utils parser_line parser_utils parser_file_utils parser_validation_utils parser_map_utils map_structure_validators map_player_validators free_map
-SRC_UTILS = apply_wall_shading apply_depth_shading lerp load_assets free_game_resources
+SRC_UTILS = apply_wall_shading load_assets free_game_resources
 
 # Source files
 SRC = \
