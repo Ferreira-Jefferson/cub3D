@@ -13,4 +13,6 @@ lib/mlx/build/
 .DS_Store
 .vscode/
 
-*.md
+
+*.log
+*.txt
