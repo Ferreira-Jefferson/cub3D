@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parsing.h                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jtertuli <jtertuli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/02/08 16:06:06 by jtertuli          #+#    #+#             */
+/*   Updated: 2026/02/08 16:22:19 by jtertuli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PARSING_H
 # define PARSING_H
 
@@ -37,7 +49,6 @@ void		update_parsing_state(t_config_parsing_state *parse_state);
 char		*trim_whitespace(char *str);
 char		**read_file_to_array(const char *filename);
 void		free_file_array(char **arr);
-int			count_lines(char **arr);
 int			is_empty_line(const char *line);
 uint32_t	parse_rgb_to_hex(const char *rgb_str);
 int			validate_texture_path(const char *path);
