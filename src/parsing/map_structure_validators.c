@@ -1,5 +1,11 @@
 #include "parsing.h"
 
+static int	is_valid_map_char(char c)
+{
+	return (c == '0' || c == '1' || c == 'N' || c == 'S'
+		|| c == 'E' || c == 'W' || c == ' ');
+}
+
 int	validate_map_characters(const t_map *map)
 {
 	int	i;
@@ -15,10 +21,7 @@ int	validate_map_characters(const t_map *map)
 			return (-1);
 		while (map->grid[i][j])
 		{
-			if (map->grid[i][j] != '0' && map->grid[i][j] != '1' &&
-				map->grid[i][j] != 'N' && map->grid[i][j] != 'S' &&
-				map->grid[i][j] != 'E' && map->grid[i][j] != 'W' &&
-				map->grid[i][j] != ' ')
+			if (!is_valid_map_char(map->grid[i][j]))
 				return (-1);
 			j++;
 		}

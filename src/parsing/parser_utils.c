@@ -7,19 +7,28 @@ static int	free_trimmed_and_return(char *trimmed, int ret_val)
 	return (ret_val);
 }
 
+static int	find_last_non_empty_line(char **lines)
+{
+	int	last_idx;
+
+	if (!lines)
+		return (-1);
+	last_idx = 0;
+	while (lines[last_idx])
+		last_idx++;
+	last_idx--;
+	while (last_idx >= 0 && is_empty_line(lines[last_idx]))
+		last_idx--;
+	return (last_idx);
+}
+
 int	find_map_start_index(char **lines)
 {
 	int		i;
 	int		last_idx;
 	char	*trimmed;
 
-	i = 0;
-	last_idx = -1;
-	while (lines[i])
-		i++;
-	last_idx = i - 1;
-	while (last_idx >= 0 && is_empty_line(lines[last_idx]))
-		last_idx--;
+	last_idx = find_last_non_empty_line(lines);
 	if (last_idx < 0)
 		return (-1);
 	i = last_idx;

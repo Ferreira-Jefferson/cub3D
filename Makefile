@@ -56,7 +56,7 @@ LDLIBS = -lft -lmlx42 -lglfw -lpng16 -ldl -pthread -lm
 
 SRC_MAIN = main
 SRC_CORE = init_window game_loop terminate
-SRC_RAYCAST = raycast calculate_batch render_batch render_bg
+SRC_RAYCAST = raycast calculate_batch render_batch render_bg texture_utils
 SRC_INPUTS = key_handler player_controls hook_player
 SRC_PLAYER = render_player
 SRC_PARSING = parser parser_config_main parser_config_utils parser_line parser_utils parser_file_utils parser_validation_utils parser_map_utils map_structure_validators map_player_validators free_map
@@ -127,6 +127,8 @@ re: fclean
 valgrind: $(EXEC)
 	@echo "$(CC_PURPLE)🧪 Running Valgrind with suppressions (output to valgrind_log.txt)...$(RESET)"
 	@valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --vgdb=no --suppressions=mlx.supp --log-file=valgrind_log.txt $(EXEC) maps/map_valid.cub
+
+
 
 # Include dependency files to track header changes
 -include $(DEPS)

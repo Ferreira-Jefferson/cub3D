@@ -1,6 +1,28 @@
 #include "parsing.h"
 #include <unistd.h>
 
+static void	free_partial_grid(t_map *map, int count)
+{
+	while (count > 0)
+	{
+		count--;
+		free(map->grid[count]);
+	}
+	free(map->grid);
+	map->grid = NULL;
+}
+
+static void	trim_newline(char *line)
+{
+	int	len;
+
+	if (!line)
+		return ;
+	len = ft_strlen(line);
+	if (len > 0 && line[len - 1] == '\n')
+		line[len - 1] = '\0';
+}
+
 static int	calculate_map_dimensions(char **lines, int start_line,
 		int *height_ptr, int *max_width_ptr)
 {
@@ -32,7 +54,6 @@ static int	calculate_map_dimensions(char **lines, int start_line,
 static int	allocate_and_fill_grid(char **lines, int start_line, t_map *map)
 {
 	int	i;
-	int	len;
 
 	map->grid = ft_calloc(map->height + 1, sizeof(char *));
 	if (!map->grid)
@@ -43,21 +64,10 @@ static int	allocate_and_fill_grid(char **lines, int start_line, t_map *map)
 		map->grid[i] = ft_strdup(lines[start_line + i]);
 		if (!map->grid[i])
 		{
-			while (i > 0)
-			{
-				i--;
-				free(map->grid[i]);
-			}
-			free(map->grid);
-			map->grid = NULL;
+			free_partial_grid(map, i);
 			return (-1);
 		}
-		if (map->grid[i])
-		{
-			len = ft_strlen(map->grid[i]);
-			if (len > 0 && map->grid[i][len - 1] == '\n')
-				map->grid[i][len - 1] = '\0';
-		}
+		trim_newline(map->grid[i]);
 		i++;
 	}
 	map->grid[i] = NULL;

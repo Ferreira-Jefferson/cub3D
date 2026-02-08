@@ -1,27 +1,31 @@
 #include "cub3d.h"
 #include "MLX42/MLX42.h"
 
+static void	destroy_bucket(t_game *game, t_hnode *node)
+{
+	t_hnode	*next;
+
+	while (node)
+	{
+		next = node->next;
+		if (node->value)
+			mlx_delete_image(game->mlx, (mlx_image_t *)node->value);
+		free((void *)node->key);
+		free(node);
+		node = next;
+	}
+}
+
 static void	destroy_assets(t_game *game)
 {
 	size_t	i;
-	t_hnode	*node;
-	t_hnode	*next;
 
 	if (!game->assets)
 		return ;
 	i = 0;
 	while (i < game->assets->size)
 	{
-		node = game->assets->buckets[i];
-		while (node)
-		{
-			next = node->next;
-			if (node->value)
-				mlx_delete_image(game->mlx, (mlx_image_t *)node->value);
-			free((void *)node->key);
-			free(node);
-			node = next;
-		}
+		destroy_bucket(game, game->assets->buckets[i]);
 		i++;
 	}
 	free(game->assets->buckets);

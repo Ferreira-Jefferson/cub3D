@@ -12,6 +12,10 @@
 
 #include "cub3d.h"
 
+int			get_tex_id(t_ray *ray);
+int			need_flip(t_ray *ray);
+double		get_wall_x(t_game *game, t_ray *ray);
+
 static void	setup_ray(t_game *game, int32_t x)
 {
 	double	camera_x;
@@ -69,47 +73,6 @@ static void	calc_wall_geometry(t_game *game, int32_t i)
 	game->batch.draw_end[i] = (screen_h - 1) + ((raw_y - screen_h + 1)
 			& ((raw_y - screen_h + 1) >> 31));
 	game->batch.dist[i] = (float) game->ray.perp_dist;
-}
-
-static int	get_tex_id(t_ray *ray)
-{
-	if (ray->side == 0 && ray->dir.x > 0)
-		return (TEX_EAST);
-	if (ray->side == 0)
-		return (TEX_WEST);
-	if (ray->dir.y > 0)
-		return (TEX_SOUTH);
-	return (TEX_NORTH);
-}
-
-static int	need_flip(t_ray *ray)
-{
-	if (ray->side == 0 && ray->dir.x > 0)
-		return (1);
-	if (ray->side == 1 && ray->dir.y > 0)
-		return (1);
-	return (0);
-}
-
-static double	get_wall_x(t_game *game, t_ray *ray)
-{
-	double	pos;
-	double	dir;
-	double	wall_x;
-
-	if (ray->side == 0)
-	{
-		pos = game->player.pos.y;
-		dir = ray->dir.y;
-	}
-	else
-	{
-		pos = game->player.pos.x;
-		dir = ray->dir.x;
-	}
-	wall_x = pos + ray->perp_dist * dir;
-	wall_x -= floor(wall_x);
-	return (wall_x);
 }
 
 static void	tex_info(t_game *game, t_ray *ray, t_batch *batch, int i)
