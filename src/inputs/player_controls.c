@@ -6,7 +6,7 @@
 /*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/11 10:38:32 by joaolive          #+#    #+#             */
-/*   Updated: 2026/01/11 15:47:31 by joaolive         ###   ########.fr       */
+/*   Updated: 2026/02/08 15:48:11 by joaolive         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,4 +34,13 @@ void	player_controls(mlx_key_data_t key, t_game *game)
 		set_flag(game, FLAG_ROT_L, key.action);
 	else if (key.key == MLX_KEY_RIGHT)
 		set_flag(game, FLAG_ROT_R, key.action);
+	if (key.key == MLX_KEY_M && key.action == MLX_PRESS)
+	{
+		game->mouse_enable = !game->mouse_enable;
+		if(game->mouse_enable)
+			mlx_set_cursor_mode(game->mlx, MLX_MOUSE_HIDDEN);
+		else
+			mlx_set_cursor_mode(game->mlx, MLX_MOUSE_NORMAL);
+	}
+
 }

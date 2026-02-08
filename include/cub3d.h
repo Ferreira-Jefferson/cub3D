@@ -6,7 +6,7 @@
 /*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 13:45:39 by joaolive          #+#    #+#             */
-/*   Updated: 2026/02/08 14:27:22 by joaolive         ###   ########.fr       */
+/*   Updated: 2026/02/08 15:44:11 by joaolive         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,6 +126,7 @@ typedef struct s_game
 	double		delta_time;
 	uint32_t	floor;
 	uint32_t	ceiling;
+	uint8_t		mouse_enable;
 }	t_game;
 
 int			init_window(t_game *game);

@@ -6,7 +6,7 @@
 /*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/07 16:17:53 by joaolive          #+#    #+#             */
-/*   Updated: 2026/02/08 15:25:20 by joaolive         ###   ########.fr       */
+/*   Updated: 2026/02/08 15:50:58 by joaolive         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,5 +27,6 @@ int	init_window(t_game *game)
 		return (1);
 	}
 	mlx_set_cursor_mode(game->mlx, MLX_MOUSE_HIDDEN);
+	game->mouse_enable = 1;
 	return (0);
 }

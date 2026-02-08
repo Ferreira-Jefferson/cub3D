@@ -6,7 +6,7 @@
 /*   By: joaolive <joaolive@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/23 19:25:21 by joaolive          #+#    #+#             */
-/*   Updated: 2026/02/08 15:24:31 by joaolive         ###   ########.fr       */
+/*   Updated: 2026/02/08 15:48:58 by joaolive         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,10 @@ static void	mouse_rotate(t_game *game)
 	t_ivec			mouse;
 	int32_t			delta_x;
 	const double	mouse_sensi = 0.05;
+
+	if (!game->mouse_enable)
+		return ;
+
 	mlx_get_mouse_pos(game->mlx, &mouse.x, &mouse.y);
 	delta_x = mouse.x - (game->mlx->width >> 1);
 	if (delta_x != 0)
